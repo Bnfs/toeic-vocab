@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "../api";
+import PlanExamen from "./PlanExamen";
 
 export default function Accueil({ aller }) {
   const [nbErreurs, setNbErreurs] = useState(0);
@@ -12,6 +13,7 @@ export default function Accueil({ aller }) {
         <p className="fiche-aide">Une séance courte chaque jour vaut mieux qu'une longue de temps en temps.</p>
         <button className="btn-start" onClick={() => aller("seance")}>☀️ Ma séance du jour (10 min)</button>
       </div>
+      <PlanExamen />
       <div className="accueil-grille">
         <button className="card accueil-tuile" onClick={() => aller("entrainer", "erreurs")}>
           <span className="accueil-emoji">❌</span>
