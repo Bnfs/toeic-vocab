@@ -9,8 +9,8 @@ export default function Accueil({ aller }) {
     <div className="accueil">
       <div className="card">
         <h2>👋 Bienvenue</h2>
-        <p className="fiche-aide">Choisis par où commencer.</p>
-        <button className="btn-start" onClick={() => aller("entrainer", "quiz")}>🚀 Continuer mes révisions</button>
+        <p className="fiche-aide">Une séance courte chaque jour vaut mieux qu'une longue de temps en temps.</p>
+        <button className="btn-start" onClick={() => aller("seance")}>☀️ Ma séance du jour (10 min)</button>
       </div>
       <div className="accueil-grille">
         <button className="card accueil-tuile" onClick={() => aller("entrainer", "erreurs")}>

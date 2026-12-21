@@ -213,6 +213,28 @@ export const api = {
     return melanger([...part5.map(questionPart5), ...trous.map(questionTrou), ...trad.map(m => questionTraduction(m, tous))]);
   }),
 
+  // Séance du jour : 8 mots à réviser, 4 phrases à trous, 4 questions partie 5 et jusqu'à 4 anciennes erreurs
+  getSeance: () => reponse(() => {
+    const state = load();
+    const tous = motsActuels(state);
+    const mots = prioriser([...tous], "normal").slice(0, 8).map(m => questionTraduction(m, tous));
+    const trous = prioriser(tous.filter(m => TROUS.has(m.id)), "normal").slice(0, 4).map(questionTrou);
+    const items = PART5.map(q => ({ id: `p5:${q.id}`, favori: false, ...etat(state, `p5:${q.id}`), q }));
+    const part5 = prioriser(items, "normal").slice(0, 4).map(x => questionPart5(x.q));
+    const erreurs = melanger(Object.values(state.erreurs)).slice(0, 4).map(q => {
+      const mot = tous.find(m => m.id === q.mot_id);
+      if (q.type === "part5") {
+        const src = PART5.find(p => `p5:${p.id}` === q.mot_id);
+        return src ? questionPart5(src) : null;
+      }
+      if (!mot) return null;
+      if (q.type === "trou") return questionTrou(mot, q.anglais);
+      return (q.type === "inverse" ? questionInverse : questionTraduction)(mot, tous);
+    }).filter(Boolean);
+    const vus = new Set();
+    return melanger([...erreurs, ...mots, ...trous, ...part5]).filter(q => !vus.has(q.mot_id) && vus.add(q.mot_id));
+  }),
+
   getErreurs: () => reponse(() =>
     Object.values(load().erreurs).sort((a, b) => b.vue - a.vue)),
 

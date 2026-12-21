@@ -7,6 +7,7 @@ import Examen from "./components/Examen";
 import Erreurs from "./components/Erreurs";
 import Grammaire from "./components/Grammaire";
 import Accueil from "./components/Accueil";
+import Seance from "./components/Seance";
 import ObjectifJour from "./components/ObjectifJour";
 import "./index.css";
 
@@ -28,7 +29,7 @@ export default function App() {
     if (s === "entrainer" && ss === "quiz") setModeQuiz("normal");
     setSection(s);
   };
-  const courante = SECTIONS.find(s => s.id === section);
+  const courante = SECTIONS.find(s => s.id === section) || SECTIONS[0];
   const page = sous[section];
 
   return (
@@ -55,6 +56,7 @@ export default function App() {
           </div>
         )}
         {section === "accueil" && <Accueil aller={aller} />}
+        {section === "seance" && <Seance onFini={() => setSection("accueil")} />}
         {section === "entrainer" && page === "quiz" && <Quiz key={cleQuiz} modeInitial={modeQuiz} />}
         {section === "entrainer" && page === "erreurs" && <Erreurs onRefaire={() => { setCleQuiz(k => k + 1); setSous(p => ({ ...p, entrainer: "quiz" })); setModeQuiz("erreurs"); }} />}
         {section === "entrainer" && page === "examen" && <Examen />}
